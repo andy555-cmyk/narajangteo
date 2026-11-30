@@ -117,22 +117,24 @@ MIN_AMT   = 50_000_000   # 기초금액 하한 (5천만원)
 DAYS_BACK = 30
 PER_PAGE  = 999
 
-def fetch_all(key):
-    end = datetime.datetime.now()
-    start = end - datetime.timedelta(days=DAYS_BACK)
+def _fetch_window(key, bgn, end):
+    """한 구간(최대 7일)을 끝까지 받는다. 오류 응답이면 예외를 던진다."""
     common = {
         "serviceKey": key, "inqryDiv": "1",
-        "inqryBgnDt": start.strftime("%Y%m%d") + "0000",
-        "inqryEndDt": end.strftime("%Y%m%d") + "2359",
+        "inqryBgnDt": bgn, "inqryEndDt": end,
         "type": "json", "numOfRows": str(PER_PAGE),
     }
-    allitems, page, total = [], 1, None
+    allitems, page, total = [], 1, 0
     while True:
         p = dict(common, pageNo=str(page))
         r = requests.get(BASE + "?" + urllib.parse.urlencode(p), timeout=30)
         d = json.loads(r.text)
-        body = d.get("response", {}).get("body", {})
-        total = body.get("totalCount", 0)
+        if "response" not in d:
+            # 2026-11-10 사고: 조달청이 조회기간을 7일로 줄이며 30일 요청에
+            # 「입력범위값 초과 에러」를 돌려줬는데, 빈 결과로 넘어가 20일간 0건 대시보드가 「성공」으로 올라갔다.
+            raise RuntimeError(f"조달청 오류 응답 {bgn}~{end}: {r.text[:300]}")
+        body = d["response"].get("body", {})
+        total = int(body.get("totalCount", 0) or 0)
         items = body.get("items", [])
         if isinstance(items, dict):
             items = items.get("item", [])
@@ -142,6 +144,23 @@ def fetch_all(key):
         if len(allitems) >= total or page > 60:
             break
         page += 1
+    return allitems, total
+
+WINDOW_DAYS = 7   # 조달청 조회기간 상한(2026-11 실측: 7일 초과 시 입력범위값 초과 에러)
+
+def fetch_all(key):
+    now = datetime.datetime.now()
+    first = (now - datetime.timedelta(days=DAYS_BACK)).date()
+    last = now.date()
+    allitems, total = [], 0
+    d = first
+    while d <= last:
+        e = min(d + datetime.timedelta(days=WINDOW_DAYS - 1), last)
+        items, t = _fetch_window(key, d.strftime("%Y%m%d") + "0000", e.strftime("%Y%m%d") + "2359")
+        allitems.extend(items); total += t
+        d = e + datetime.timedelta(days=1)
+    common = {"inqryBgnDt": first.strftime("%Y%m%d") + "0000",
+              "inqryEndDt": last.strftime("%Y%m%d") + "2359"}
     return allitems, total, common
 
 def main():
