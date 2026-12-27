@@ -601,6 +601,7 @@ body,tbody td,thead th,.qnote,.kwmeta,.specsec li,.brief,.startnote,.foot{text-w
 <div class="fsbox"><span class="fslab">글자 크기</span><div class="fsseg" id="fsseg"><button data-z="1">보통</button><button data-z="1.12">크게</button><button data-z="1.25">아주 크게</button></div></div>
 </div>
 __KWPANEL__
+__BUSANPANEL__
 
 <div class="brief">
  <span>오늘의 액션 →</span>
@@ -1077,10 +1078,43 @@ QUALPANEL = (
                            sum(1 for _d in data if _d["qsrc"]=="자동"),
                            sum(1 for _d in data if _d["qsrc"]=="없음"))
 
+
+# ── 부산시 고시공고 ── 나라장터와 따로 모은 목록. 맥미니의 busan_notice.py 가 하루 두 번 올린다.
+# 목록에는 금액·마감이 없어 위 표(적극검토·D-day 집계)와 섞지 않는다.
+def busan_panel():
+    now = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).replace(tzinfo=None)   # Actions는 UTC
+    try:
+        with open("busan_notice.json", encoding="utf-8") as f:
+            b = json.load(f)
+        checked = _dt.datetime.strptime(b["checked"], "%Y-%m-%d %H:%M")
+        items = b["items"]
+    except Exception:
+        return ('<details class="kwbox"><summary>🏛 부산시 고시공고 '
+                '<b style="color:var(--rd)">자료를 읽지 못했습니다</b></summary></details>')
+    today = now.strftime("%Y-%m-%d")
+    fresh = sum(1 for x in items if x.get("found") == today)
+    stale = (now - checked).total_seconds() > 30 * 3600
+    rows = "".join(
+        '<div class="kwrow"><a href="%s" target="_blank" rel="noopener" style="font-weight:700;color:var(--ink)">%s</a>'
+        '<div class="kwlab" style="margin:4px 0 0">%s 게시 · %s · 걸린 낱말 %s</div></div>'
+        % (_html.escape(x["url"]), _html.escape(x["title"]), _html.escape(x["date"]),
+           _html.escape(x["dept"]), _html.escape(", ".join(x["hits"][:4])))
+        for x in items) or '<div class="kwrow">걸린 공고가 없습니다</div>'
+    return (
+        '<details class="kwbox"><summary>🏛 부산시 고시공고 <b style="color:var(--accent)">%d</b>건%s%s '
+        '<span class="cta">펼쳐보기 ▾</span></summary><div class="kwbody">%s'
+        '<div class="kwmeta">최근 %d일 게시분 · 마지막 확인 <b>%s</b> · 금액과 마감은 목록에 없으니 <b>원문에서 확인</b> · '
+        '나라장터에 같이 올라온 건은 위아래에 겹쳐 보일 수 있음</div></div></details>'
+        % (len(items), " · 오늘 새로 %d건" % fresh if fresh else "",
+           ' <b style="color:var(--rd)">확인 멈춤</b>' if stale else "",
+           rows, b.get("keep_days", 40), _html.escape(b["checked"])))
+
+
 HTML = (HTML.replace("__QUALPANEL__", QUALPANEL)
             .replace("__QTAGS__", json.dumps(QUAL_TAGS, ensure_ascii=False))
             .replace("__HOME__", HOME_REGION)
             .replace("__KWBARS__", KWBARS).replace("__RFPBARS__", RFPBARS).replace("__KWPANEL__", KWPANEL)
+            .replace("__BUSANPANEL__", busan_panel())
             .replace("__DATA__", json.dumps(data, ensure_ascii=False))
             .replace("__RAW__", str(RAW_TOTAL)).replace("__PERIOD__", PERIOD or "-")
             .replace("__GEN__", GEN_AT or "-").replace("__N__", str(len(data)))
