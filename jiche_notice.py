@@ -53,6 +53,15 @@ def maybe(title):
     return bool(re.search(r"(\.\.\.?|…)\s*$", t)) and not SKIP.search(t) and any(k in t for k in g.KW_STRONG + g.KW_WEAK + EXTRA)
 
 
+def whole(title, page):
+    """원문에서 잘린 제목과 같은 말로 시작하는 가장 긴 글을 찾는다. 없으면 그대로 둔다"""
+    sq = lambda s: re.sub(r"[\s\W_]+", "", s)
+    k = sq(re.sub(r"(\.\.\.?|…)\s*$", "", title))
+    c = [text(x) for x in re.findall(r">([^<>]+)<", re.sub(r"<!--.*?-->|<(script|style)\b.*?</\1>", "", page, flags=re.S).replace("<br", " <br"))]
+    c = [x for x in c if len(x) < 160 and sq(x).startswith(k) and not re.search(r"(\.\.\.?|…)$", x)]
+    return max(c, key=len) if c else title
+
+
 # ── 읽기 ──
 def curl(url, *extra):
     r = subprocess.run(["/usr/bin/curl", "-skL", "--compressed", "-m", "15", "-A", "Mozilla/5.0", *extra, url], capture_output=True)
@@ -109,7 +118,7 @@ def read_em(s, since, today, page):
             i = m[1] or m[2]
             rows[i] = {"id": i, "title": title_of(cs), "date": max([x for x in (dates(c, today) for c in cs if len(c) < 12) if x] or [d]),
                        "dept": next((c for c in cs if re.search(r"(과|실|국|관|단|소|팀|동|면|읍|센터|담당)$", c) and len(c) < 25), ""),
-                       "url": f"{s['url']}{EM}?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_mgt_no={i}"}
+                       "url": f"{s['url']}{EM}?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck={s.get('sub', 'Y')}&not_ancmt_mgt_no={i}"}
     alive = bool(rows) or "searchDetail" in t or "OfrNotAncmt" in t
     return list(rows.values()), alive, len(rows) >= 100
 
@@ -201,10 +210,7 @@ def site(s, since, today):
     hits = []
     for r in rows:
         if s["kind"] == "em" and maybe(r["title"]):
-            t = curl(r["url"])
-            m = re.search(r"제\s*목\s*</t[hd]>\s*<td[^>]*>(.*?)</td>", re.sub(r"<!--.*?-->", "", t), re.S)
-            if m and len(text(m[1])) > 5:
-                r["title"] = text(m[1])
+            r["title"] = whole(r["title"], curl(r["url"]))
         h = match(r["title"])
         if h:
             hits.append({"id": s["name"] + ":" + r["id"], "sido": s["sido"], "org": s["name"], "title": r["title"], "dept": r["dept"], "date": r["date"], "url": r["url"], "hits": h})
