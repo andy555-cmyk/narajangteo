@@ -434,6 +434,18 @@ tbody tr:hover{background:#FBFAF8}
  font-size:13px;color:var(--muted);font-weight:500}
 .kwbox[open] summary .cta{color:var(--accent)}
 .kwbody{padding:0 18px 16px}
+#jiche .jtabs{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+#jiche .jtabs button{font:inherit;font-size:13px;padding:6px 11px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--ink2);cursor:pointer}
+#jiche .jtabs button i{font-style:normal;color:var(--muted)}
+#jiche .jtabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+#jiche .jtabs button.on i{color:#fff}
+#jiche input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+#jiche .jlist{max-height:520px;overflow:auto;margin:10px 0;border-top:1px solid var(--line)}
+#jiche .jrow{padding:11px 2px;border-bottom:1px solid var(--line)}
+#jiche .jrow[hidden]{display:none}
+#jiche .jrow a{font-weight:700;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+#jiche .jrow em{font-style:normal;font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap}
+#jiche .jrow .kwlab{margin:4px 0 0}
 .kwrow{margin:12px 0}
 .kwlab{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-bottom:7px}
 .kchip{display:inline-block;margin:3px 5px 0 0;padding:4px 11px;border-radius:20px;font-size:13px;font-weight:600}
@@ -601,7 +613,7 @@ body,tbody td,thead th,.qnote,.kwmeta,.specsec li,.brief,.startnote,.foot{text-w
 <div class="fsbox"><span class="fslab">글자 크기</span><div class="fsseg" id="fsseg"><button data-z="1">보통</button><button data-z="1.12">크게</button><button data-z="1.25">아주 크게</button></div></div>
 </div>
 __KWPANEL__
-__BUSANPANEL__
+__JICHEPANEL__
 
 <div class="brief">
  <span>오늘의 액션 →</span>
@@ -1079,42 +1091,63 @@ QUALPANEL = (
                            sum(1 for _d in data if _d["qsrc"]=="없음"))
 
 
-# ── 부산시 고시공고 ── 나라장터와 따로 모은 목록. 맥미니의 busan_notice.py 가 하루 두 번 올린다.
+# ── 전국 지자체 고시공고 ── 나라장터와 따로 모은 목록. 맥미니의 jiche_notice.py 가 하루 두 번 올린다.
 # 목록에는 금액·마감이 없어 위 표(적극검토·D-day 집계)와 섞지 않는다.
-def busan_panel():
+BUK = ("부산", "울산", "경남")
+JICHE_JS = """<script>(function(){var b=document.getElementById('jiche');if(!b)return;
+var on='전체',q=b.querySelector('input'),c=b.querySelectorAll('button'),r=b.querySelectorAll('.jrow'),n=b.querySelector('.jnone');
+function go(){var w=q.value.trim().toLowerCase().split(/\\s+/),k=0;r.forEach(function(e){
+var s=e.dataset.s,t=e.textContent.toLowerCase(),v=(on=='전체'||s==on||(on=='부울경'&&'부산 울산 경남'.indexOf(s)>-1))&&w.every(function(x){return t.indexOf(x)>-1});
+e.hidden=!v;k+=v});n.hidden=k>0}
+c.forEach(function(e){e.onclick=function(){on=e.dataset.s;c.forEach(function(x){x.classList.toggle('on',x==e);x.setAttribute('aria-pressed',x==e)});go()}});q.oninput=go})()</script>"""
+
+
+def jiche_panel():
     now = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).replace(tzinfo=None)   # Actions는 UTC
+    esc = lambda s: _html.escape(str(s))
     try:
-        with open("busan_notice.json", encoding="utf-8") as f:
+        with open("jiche_notice.json", encoding="utf-8") as f:
             b = json.load(f)
         checked = _dt.datetime.strptime(b["checked"], "%Y-%m-%d %H:%M")
-        items = b["items"]
+        items = sorted(b["items"], key=lambda x: (x["date"], x["org"]), reverse=True)
+        items = list({(x["org"], x["title"]): x for x in reversed(items)}.values())[::-1]      # 같은 공고를 다시 올린 것은 최신 하나만
     except Exception:
-        return ('<details class="kwbox"><summary>🏛 부산시 고시공고 '
+        return ('<details class="kwbox"><summary>🏛 전국 지자체 고시공고 '
                 '<b style="color:var(--rd)">자료를 읽지 못했습니다</b></summary></details>')
     today = now.strftime("%Y-%m-%d")
     fresh = sum(1 for x in items if x.get("found") == today)
     stale = (now - checked).total_seconds() > 30 * 3600
+    cnt = {}
+    for x in items:
+        cnt[x["sido"]] = cnt.get(x["sido"], 0) + 1
+    tabs = [("전체", len(items)), ("부울경", sum(cnt.get(k, 0) for k in BUK))] + sorted(cnt.items(), key=lambda k: -k[1])
+    chips = "".join('<button type="button" data-s="%s" class="%s" aria-pressed="%s">%s <i>%d</i></button>'
+                    % (esc(k), "on" if k == "전체" else "", "true" if k == "전체" else "false", esc(k), n) for k, n in tabs)
     rows = "".join(
-        '<div class="kwrow"><a href="%s" target="_blank" rel="noopener" style="font-weight:700;color:var(--ink)">%s</a>'
-        '<div class="kwlab" style="margin:4px 0 0">%s 게시 · %s · 걸린 낱말 %s</div></div>'
-        % (_html.escape(x["url"]), _html.escape(x["title"]), _html.escape(x["date"]),
-           _html.escape(x["dept"]), _html.escape(", ".join(x["hits"][:4])))
-        for x in items) or '<div class="kwrow">걸린 공고가 없습니다</div>'
+        '<div class="jrow" data-s="%s"><a href="%s" target="_blank" rel="noopener">%s</a>%s'
+        '<div class="kwlab"><b>%s</b> · %s 게시%s · 걸린 낱말 %s</div></div>'
+        % (esc(x["sido"]), esc(x["url"]), esc(x["title"]), ' <em>새 공고</em>' if x.get("found") == today else "",
+           esc(x["org"]), esc(x["date"]), " · " + esc(x["dept"]) if x["dept"] else "", esc(", ".join(x["hits"][:4])))
+        for x in items)
+    miss = ["%s(%s)" % (x["name"], x["note"]) for x in b["fail"] + b["blocked"]]
     return (
-        '<details class="kwbox"><summary>🏛 부산시 고시공고 <b style="color:var(--accent)">%d</b>건%s%s '
-        '<span class="cta">펼쳐보기 ▾</span></summary><div class="kwbody">%s'
-        '<div class="kwmeta">최근 %d일 게시분 · 마지막 확인 <b>%s</b> · 금액과 마감은 목록에 없으니 <b>원문에서 확인</b> · '
-        '나라장터에 같이 올라온 건은 위아래에 겹쳐 보일 수 있음</div></div></details>'
+        '<details class="kwbox" id="jiche"><summary><span>🏛 전국 지자체 고시공고 <b style="color:var(--accent)">%d</b>건%s%s</span> '
+        '<span class="cta">펼쳐보기 ▾</span></summary><div class="kwbody"><div class="jtabs">%s</div>'
+        '<input type="search" placeholder="지자체·공고 이름으로 찾기" aria-label="전국 지자체 고시공고 찾기">'
+        '<div class="jlist">%s<div class="jrow jnone"%s>맞는 공고가 없습니다</div></div>'
+        '<div class="kwmeta">시·도와 시·군·구 %d곳 중 <b>%d곳</b> 확인 · 최근 %d일 게시분 · 마지막 확인 <b>%s</b> · '
+        '금액과 마감은 <b>원문에서 확인</b> · 가격 입찰·견적 공고는 나라장터에 올라오므로 여기서는 뺌%s</div></div></details>%s'
         % (len(items), " · 오늘 새로 %d건" % fresh if fresh else "",
-           ' <b style="color:var(--rd)">확인 멈춤</b>' if stale else "",
-           rows, b.get("keep_days", 40), _html.escape(b["checked"])))
+           ' <b style="color:var(--rd)">확인 멈춤</b>' if stale else "", chips, rows, " hidden" if items else "",
+           b["total"], b["ok"], b["keep_days"], esc(b["checked"]),
+           " · 이번에 다 못 읽은 곳: " + esc(", ".join(miss)) if miss else "", JICHE_JS))
 
 
 HTML = (HTML.replace("__QUALPANEL__", QUALPANEL)
             .replace("__QTAGS__", json.dumps(QUAL_TAGS, ensure_ascii=False))
             .replace("__HOME__", HOME_REGION)
             .replace("__KWBARS__", KWBARS).replace("__RFPBARS__", RFPBARS).replace("__KWPANEL__", KWPANEL)
-            .replace("__BUSANPANEL__", busan_panel())
+            .replace("__JICHEPANEL__", jiche_panel())
             .replace("__DATA__", json.dumps(data, ensure_ascii=False))
             .replace("__RAW__", str(RAW_TOTAL)).replace("__PERIOD__", PERIOD or "-")
             .replace("__GEN__", GEN_AT or "-").replace("__N__", str(len(data)))
