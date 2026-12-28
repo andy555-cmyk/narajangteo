@@ -1,15 +1,10 @@
 {
- "checked": "2026-12-28 09:45",
- "read": 1070,
+ "checked": "2026-12-28 13:45",
+ "read": 1997,
  "keep_days": 30,
- "ok": 238,
+ "ok": 239,
  "total": 242,
  "fail": [
-  {
-   "name": "경북 영덕군",
-   "note": "안 열림",
-   "last": "2026-12-28"
-  },
   {
    "name": "인천 영종구",
    "note": "안 열림",
@@ -296,6 +291,22 @@
    "found": "2026-12-28"
   },
   {
+   "id": "서울 강남구:66604",
+   "sido": "서울",
+   "org": "서울 강남구",
+   "title": "2027년 강남구 골목상권 활성화 사업 용역 사업자 모집 공고",
+   "dept": "지역경제과",
+   "date": "2026-12-28",
+   "url": "https://gangnam.eminwon.seoul.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_mgt_no=66604",
+   "hits": [
+    "골목상권",
+    "활성화",
+    "상권",
+    "골목"
+   ],
+   "found": "2026-12-28"
+  },
+  {
    "id": "서울 강남구:66576",
    "sido": "서울",
    "org": "서울 강남구",
@@ -308,6 +319,19 @@
     "활성화",
     "상권",
     "골목"
+   ],
+   "found": "2026-12-28"
+  },
+  {
+   "id": "경남 창녕군:49628",
+   "sido": "경남",
+   "org": "경남 창녕군",
+   "title": "입찰공고[산토끼밥상 활성화 및 먹거리 개발 용역(협상에 의한 계약)]",
+   "dept": "농업정책과",
+   "date": "2026-12-28",
+   "url": "https://eminwon.cng.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_mgt_no=49628",
+   "hits": [
+    "활성화"
    ],
    "found": "2026-12-28"
   },
