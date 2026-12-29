@@ -1,19 +1,29 @@
 {
- "checked": "2026-12-29 09:45",
- "read": 4526,
+ "checked": "2026-12-29 13:45",
+ "read": 5252,
  "keep_days": 30,
- "ok": 239,
+ "ok": 236,
  "total": 242,
  "fail": [
   {
-   "name": "경북 문경시",
+   "name": "부산 서구",
    "note": "안 열림",
-   "last": "2026-12-28"
+   "last": "2026-12-29"
+  },
+  {
+   "name": "부산 동래구",
+   "note": "안 열림",
+   "last": "2026-12-29"
   },
   {
    "name": "인천 영종구",
-   "note": "2쪽부터 못 읽음",
+   "note": "안 열림",
    "last": ""
+  },
+  {
+   "name": "울산 북구",
+   "note": "안 열림",
+   "last": "2026-12-29"
   }
  ],
  "blocked": [
@@ -187,7 +197,7 @@
   "경북 영주시": "2026-12-29",
   "경북 영천시": "2026-12-29",
   "경북 상주시": "2026-12-29",
-  "경북 문경시": "2026-12-28",
+  "경북 문경시": "2026-12-29",
   "경북 경산시": "2026-12-29",
   "경북 의성군": "2026-12-29",
   "경북 영양군": "2026-12-29",
@@ -269,6 +279,19 @@
  },
  "items": [
   {
+   "id": "충북 옥천군:44477",
+   "sido": "충북",
+   "org": "충북 옥천군",
+   "title": "2027년 청년마을 만들기 사업 공모",
+   "dept": "성장정책과",
+   "date": "2026-12-29",
+   "url": "https://eminwon.oc.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_mgt_no=44477",
+   "hits": [
+    "청년마을"
+   ],
+   "found": "2026-12-29"
+  },
+  {
    "id": "전북 무주군:35717",
    "sido": "전북",
    "org": "전북 무주군",
@@ -279,6 +302,19 @@
    "hits": [
     "콘텐츠",
     "관광"
+   ],
+   "found": "2026-12-29"
+  },
+  {
+   "id": "강원 속초시:34912",
+   "sido": "강원",
+   "org": "강원 속초시",
+   "title": "2027년 청년마을 만들기 사업 공모 안내 공고",
+   "dept": "지역경제과",
+   "date": "2026-12-29",
+   "url": "https://eminwon.sokcho.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_mgt_no=34912",
+   "hits": [
+    "청년마을"
    ],
    "found": "2026-12-29"
   },
@@ -333,6 +369,19 @@
    "url": "https://eminwon.iksan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_mgt_no=78200",
    "hits": [
     "기본계획"
+   ],
+   "found": "2026-12-29"
+  },
+  {
+   "id": "전남 화순군:39824",
+   "sido": "전남광주",
+   "org": "전남 화순군",
+   "title": "2027년「청년마을 만들기 사업」 신규 청년마을 공모계획 공고",
+   "dept": "민생경제과",
+   "date": "2026-12-28",
+   "url": "https://eminwon.hwasun.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_mgt_no=39824",
+   "hits": [
+    "청년마을"
    ],
    "found": "2026-12-29"
   },
@@ -398,7 +447,7 @@
    "id": "경기 안산시:116745",
    "sido": "경기",
    "org": "경기 안산시",
-   "title": "용역입찰공고-(긴급)2027년 안산시 유튜브 운영 및 영상 제작(협상에 ...",
+   "title": "용역입찰공고-(긴급)2027년 안산시 유튜브 운영 및 영상 제작(협상에 의한 계약)",
    "dept": "회계과",
    "date": "2026-12-28",
    "url": "https://eminwon.ansan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_mgt_no=116745",
