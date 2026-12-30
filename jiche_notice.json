@@ -1,14 +1,14 @@
 {
- "checked": "2026-12-30 09:45",
- "read": 8186,
+ "checked": "2026-12-30 13:45",
+ "read": 5338,
  "keep_days": 30,
- "ok": 238,
+ "ok": 236,
  "total": 242,
  "fail": [
   {
-   "name": "울산 남구",
+   "name": "전남 함평군",
    "note": "안 열림",
-   "last": "2026-12-29"
+   "last": "2026-12-30"
   },
   {
    "name": "경북 문경시",
@@ -17,8 +17,13 @@
   },
   {
    "name": "인천 영종구",
-   "note": "3쪽부터 못 읽음",
+   "note": "안 열림",
    "last": ""
+  },
+  {
+   "name": "광주 북구",
+   "note": "안 열림",
+   "last": "2026-12-30"
   }
  ],
  "blocked": [
@@ -85,7 +90,7 @@
   "대전 서구": "2026-12-30",
   "대전 유성구": "2026-12-30",
   "대전 대덕구": "2026-12-30",
-  "울산 남구": "2026-12-29",
+  "울산 남구": "2026-12-30",
   "경기 수원시": "2026-12-30",
   "경기 성남시": "2026-12-30",
   "경기 의정부시": "2026-12-30",
@@ -284,6 +289,45 @@
    "hits": [
     "활성화",
     "문화"
+   ],
+   "found": "2026-12-30"
+  },
+  {
+   "id": "서울 동대문구:23223",
+   "sido": "서울",
+   "org": "서울 동대문구",
+   "title": "2027년 정월대보름 동 민속놀이 행사지원 공모사업 공고",
+   "dept": "자치행정과",
+   "date": "2026-12-30",
+   "url": "https://eminwon.ddm.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_mgt_no=23223",
+   "hits": [
+    "행사"
+   ],
+   "found": "2026-12-30"
+  },
+  {
+   "id": "경남 밀양시:62168",
+   "sido": "경남",
+   "org": "경남 밀양시",
+   "title": "행정안전부 「2027년 청년마을 만들기 사업」 공모 알림",
+   "dept": "인구정책담당관",
+   "date": "2026-12-30",
+   "url": "https://eminwon.miryang.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_mgt_no=62168",
+   "hits": [
+    "청년마을"
+   ],
+   "found": "2026-12-30"
+  },
+  {
+   "id": "강원 원주시:84488",
+   "sido": "강원",
+   "org": "강원 원주시",
+   "title": "원주시 내수면 생태체험관 운영 수탁기관 모집 연장 재공고",
+   "dept": "축산과",
+   "date": "2026-12-30",
+   "url": "https://eminwon.wonju.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_mgt_no=84488",
+   "hits": [
+    "체험"
    ],
    "found": "2026-12-30"
   },
